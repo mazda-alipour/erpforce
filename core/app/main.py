@@ -48,6 +48,7 @@ def build_registry(settings: Settings) -> ServiceRegistry:
         ServiceDefinition("billing", settings.billing_service_url),
         ServiceDefinition("reporting", settings.reporting_service_url),
         ServiceDefinition("support", settings.support_service_url),
+        ServiceDefinition("blog", settings.blog_service_url),
     ]
     return ServiceRegistry(definitions)
 
@@ -82,7 +83,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     configure_logging(settings.service_name, settings.log_level, None)
     REGISTRY = build_registry(settings)
     VERIFIER = TokenVerifier(settings.jwt_secret, settings.jwt_issuer)
-    PROXY = GatewayProxy(REGISTRY, VERIFIER)
+    PROXY = GatewayProxy(REGISTRY, VERIFIER, settings.public_route_map())
     AGENT_STORE = AgentStore()
     RUNTIME = AgentRuntime(AGENT_STORE, LlmClient(settings.ai_base_url, settings.ai_api_key, settings.ai_model),
                            max_steps=settings.agent_max_steps,

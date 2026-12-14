@@ -39,6 +39,11 @@ class Settings(BaseSettings):
     billing_service_url: str = "http://localhost:8111"
     reporting_service_url: str = "http://localhost:8112"
     support_service_url: str = "http://localhost:8113"
+    blog_service_url: str = "http://localhost:8114"
+
+    # Comma separated "<service>:<path-prefix>" pairs that may be read without a token,
+    # e.g. "blog:public" makes GET /api/v1/blog/public/** public (blog landing pages).
+    public_read_routes: str = "blog:public"
 
     health_check_interval: int = 60
     statistics_interval: int = 300
@@ -47,6 +52,17 @@ class Settings(BaseSettings):
     cache_warm_interval: int = 900
     import_profile_sync_interval: int = 300
     rate_limit_per_minute: int = 120
+
+    def public_route_map(self) -> dict[str, tuple[str, ...]]:
+        """Parses `public_read_routes` into {service: (path prefixes)}."""
+        routes: dict[str, list[str]] = {}
+        for entry in self.public_read_routes.split(","):
+            entry = entry.strip()
+            if not entry or ":" not in entry:
+                continue
+            service, prefix = entry.split(":", 1)
+            routes.setdefault(service.strip(), []).append(prefix.strip())
+        return {service: tuple(prefixes) for service, prefixes in routes.items()}
 
 
 def load_settings() -> Settings:

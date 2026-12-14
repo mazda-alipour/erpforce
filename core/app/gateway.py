@@ -11,9 +11,17 @@ RESERVED_SERVICE_NAMES = {"system", "gateway", "agents", "automations"}
 
 
 class GatewayProxy:
-    def __init__(self, registry: ServiceRegistry, verifier: TokenVerifier):
+    def __init__(self, registry: ServiceRegistry, verifier: TokenVerifier,
+                 public_routes: dict[str, tuple[str, ...]] | None = None):
         self._registry = registry
         self._verifier = verifier
+        self._public_routes = public_routes or {}
+
+    def _is_public(self, service_name: str, request: Request, path: str) -> bool:
+        """Public read routes: GET only, no token needed (blog landing/feed data)."""
+        if request.method != "GET":
+            return False
+        return any(path.startswith(prefix) for prefix in self._public_routes.get(service_name, ()))
 
     async def forward(self, client: httpx.AsyncClient, service_name: str, request: Request, path: str) -> Response:
         if service_name in RESERVED_SERVICE_NAMES:
@@ -22,7 +30,7 @@ class GatewayProxy:
         if definition is None:
             raise HTTPException(status_code=404, detail=f"unknown service '{service_name}'")
 
-        auth = self._authenticate(request)
+        auth = None if self._is_public(service_name, request, path) else self._authenticate(request)
 
         target = f"{definition.base_url}/api/v1/{path}"
         query = dict(request.query_params)

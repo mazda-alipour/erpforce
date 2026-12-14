@@ -26,6 +26,7 @@ def settings() -> Settings:
         jwt_issuer="erp-auth",
         auth_service_url="http://auth-backend",
         trade_service_url="http://trade-backend",
+        blog_service_url="http://blog-backend",
     )
 
 
@@ -39,6 +40,8 @@ def client(monkeypatch):
             return httpx.Response(200, json={"items": [{"id": "c-1"}], "seen_tenant": request.headers.get("X-Tenant-Id")})
         if request.url.host == "auth-backend":
             return httpx.Response(200, json={"sent": True})
+        if request.url.host == "blog-backend":
+            return httpx.Response(200, json={"items": [], "sent_auth": request.headers.get("Authorization")})
         return httpx.Response(500)
 
     def fake_client() -> httpx.AsyncClient:
@@ -99,6 +102,23 @@ def test_gateway_without_token_passes_through_for_service_level_auth(client):
     assert response.status_code == 200
     assert response.json() == {"sent": True}
 
+
+def test_gateway_serves_public_blog_reads_without_token(client):
+    tc, calls = client
+    response = tc.get("/api/v1/blog/public/posts?page=0")
+    assert response.status_code == 200
+    assert response.json()["sent_auth"] is None
+
+def test_gateway_ignores_stale_token_on_public_blog_reads(client):
+    """Public blog reads must not fail because a browser sent an expired token."""
+    tc, _ = client
+    response = tc.get("/api/v1/blog/public/posts", headers={"Authorization": "Bearer not-a-token"})
+    assert response.status_code == 200
+
+def test_gateway_rejects_invalid_token_on_protected_blog_paths(client):
+    tc, _ = client
+    response = tc.get("/api/v1/blog/posts", headers={"Authorization": "Bearer not-a-token"})
+    assert response.status_code == 401
 
 def test_gateway_maps_unreachable_service_to_502(monkeypatch):
     def handler(request: httpx.Request) -> httpx.Response:
