@@ -1,0 +1,30 @@
+{
+  "code": "chargoon-hr-employee",
+  "displayName": "چگون منابع انسانی — employee",
+  "entityType": "EMPLOYEE",
+  "filenameHints": [
+    "chargoon-hr"
+  ],
+  "headerHints": [
+    "نام و نام خانوادگی",
+    "کد ملی"
+  ],
+  "columns": [
+    {
+      "sourceColumn": "نام و نام خانوادگی",
+      "targetField": "full_name"
+    },
+    {
+      "sourceColumn": "کد ملی",
+      "targetField": "national_id"
+    },
+    {
+      "sourceColumn": "شماره تماس",
+      "targetField": "phone"
+    },
+    {
+      "sourceColumn": "تاریخ استخدام",
+      "targetField": "hire_date"
+    }
+  ]
+}

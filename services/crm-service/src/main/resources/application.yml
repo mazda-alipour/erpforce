@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: crm-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:crmdb;DB_CLOSE_DELAY=-1}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.h2.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+
+server:
+  port: ${SERVER_PORT:8107}
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+erp:
+  jwt:
+    secret: ${JWT_SECRET:change-me-jwt-secret-at-least-32-bytes-long}
+    issuer: ${JWT_ISSUER:erp-auth}

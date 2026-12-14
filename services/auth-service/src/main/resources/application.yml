@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:authdb;DB_CLOSE_DELAY=-1}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.h2.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379}
+
+server:
+  port: ${SERVER_PORT:8101}
+  error:
+    whitelabel:
+      enabled: false
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+erp:
+  jwt:
+    secret: ${JWT_SECRET:change-me-jwt-secret-at-least-32-bytes-long}
+    issuer: ${JWT_ISSUER:erp-auth}
+    access-ttl-seconds: ${JWT_ACCESS_TTL_SECONDS:900}
+    refresh-ttl-seconds: ${JWT_REFRESH_TTL_SECONDS:1209600}
+  otp:
+    ttl-seconds: ${OTP_TTL_SECONDS:120}
+    max-attempts: ${OTP_MAX_ATTEMPTS:5}
+    phone-rate-per-hour: ${OTP_PHONE_RATE_PER_HOUR:5}
+    ip-rate-per-hour: ${OTP_IP_RATE_PER_HOUR:30}
+    code-length: ${OTP_CODE_LENGTH:6}
+  sms:
+    base-url: ${FARAZSMS_BASE_URL:https://api2.ippanel.com}
+    api-key: ${FARAZSMS_API_KEY:}
+    sender: ${FARAZSMS_SENDER:}
+    otp-mode: ${SMS_OTP_MODE:simple}
+    otp-template-id: ${FARAZSMS_OTP_TEMPLATE_ID:}
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
+    redirect-uri: ${GOOGLE_REDIRECT_URI:}
+  bootstrap:
+    admin-phone: ${BOOTSTRAP_ADMIN_PHONE:}

@@ -1,0 +1,38 @@
+{
+  "code": "mahak-customer",
+  "displayName": "ماهک — customer",
+  "entityType": "CUSTOMER",
+  "filenameHints": [
+    "mahak"
+  ],
+  "headerHints": [
+    "کد مشتری",
+    "نام مشتری"
+  ],
+  "columns": [
+    {
+      "sourceColumn": "کد مشتری",
+      "targetField": "national_id"
+    },
+    {
+      "sourceColumn": "نام مشتری",
+      "targetField": "name"
+    },
+    {
+      "sourceColumn": "تلفن",
+      "targetField": "phone"
+    },
+    {
+      "sourceColumn": "ایمیل",
+      "targetField": "email"
+    },
+    {
+      "sourceColumn": "کد ملی",
+      "targetField": "national_id"
+    },
+    {
+      "sourceColumn": "آدرس",
+      "targetField": "address"
+    }
+  ]
+}

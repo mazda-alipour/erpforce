@@ -1,0 +1,30 @@
+{
+  "code": "faradid-employee",
+  "displayName": "فرادید — employee",
+  "entityType": "EMPLOYEE",
+  "filenameHints": [
+    "faradid"
+  ],
+  "headerHints": [
+    "نام و نام خانوادگی",
+    "کد ملی"
+  ],
+  "columns": [
+    {
+      "sourceColumn": "نام و نام خانوادگی",
+      "targetField": "full_name"
+    },
+    {
+      "sourceColumn": "کد ملی",
+      "targetField": "national_id"
+    },
+    {
+      "sourceColumn": "شماره تماس",
+      "targetField": "phone"
+    },
+    {
+      "sourceColumn": "تاریخ استخدام",
+      "targetField": "hire_date"
+    }
+  ]
+}

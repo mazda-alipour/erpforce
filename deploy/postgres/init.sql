@@ -1,0 +1,13 @@
+CREATE DATABASE auth_db;
+CREATE DATABASE file_db;
+CREATE DATABASE notification_db;
+CREATE DATABASE accounting_db;
+CREATE DATABASE inventory_db;
+CREATE DATABASE trade_db;
+CREATE DATABASE crm_db;
+CREATE DATABASE hr_db;
+CREATE DATABASE office_db;
+CREATE DATABASE integration_db;
+CREATE DATABASE billing_db;
+CREATE DATABASE reporting_db;
+CREATE DATABASE support_db;

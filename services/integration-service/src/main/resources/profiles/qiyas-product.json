@@ -1,0 +1,38 @@
+{
+  "code": "qiyas-product",
+  "displayName": "قیاس — product",
+  "entityType": "PRODUCT",
+  "filenameHints": [
+    "qiyas"
+  ],
+  "headerHints": [
+    "کد کالا",
+    "شرح کالا"
+  ],
+  "columns": [
+    {
+      "sourceColumn": "کد کالا",
+      "targetField": "sku"
+    },
+    {
+      "sourceColumn": "شرح کالا",
+      "targetField": "name"
+    },
+    {
+      "sourceColumn": "بارکد",
+      "targetField": "barcode"
+    },
+    {
+      "sourceColumn": "واحد شمارش",
+      "targetField": "unit"
+    },
+    {
+      "sourceColumn": "قیمت فروش",
+      "targetField": "sale_price"
+    },
+    {
+      "sourceColumn": "موجودی",
+      "targetField": "stock"
+    }
+  ]
+}

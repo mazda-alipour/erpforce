@@ -1,0 +1,26 @@
+{
+  "code": "sepidar-crm-contact",
+  "displayName": "سپیدار CRM — contact",
+  "entityType": "CONTACT",
+  "filenameHints": [
+    "sepidar-crm"
+  ],
+  "headerHints": [
+    "نام و نام خانوادگی",
+    "شماره همراه"
+  ],
+  "columns": [
+    {
+      "sourceColumn": "نام و نام خانوادگی",
+      "targetField": "full_name"
+    },
+    {
+      "sourceColumn": "شماره همراه",
+      "targetField": "phone"
+    },
+    {
+      "sourceColumn": "ایمیل",
+      "targetField": "email"
+    }
+  ]
+}

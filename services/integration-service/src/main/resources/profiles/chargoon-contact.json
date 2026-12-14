@@ -1,0 +1,26 @@
+{
+  "code": "chargoon-contact",
+  "displayName": "چگون — contact",
+  "entityType": "CONTACT",
+  "filenameHints": [
+    "chargoon"
+  ],
+  "headerHints": [
+    "نام و نام خانوادگی",
+    "شماره همراه"
+  ],
+  "columns": [
+    {
+      "sourceColumn": "نام و نام خانوادگی",
+      "targetField": "full_name"
+    },
+    {
+      "sourceColumn": "شماره همراه",
+      "targetField": "phone"
+    },
+    {
+      "sourceColumn": "ایمیل",
+      "targetField": "email"
+    }
+  ]
+}

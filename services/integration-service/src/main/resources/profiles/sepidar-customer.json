@@ -1,0 +1,38 @@
+{
+  "code": "sepidar-customer",
+  "displayName": "سپیدار سیستم — customer",
+  "entityType": "CUSTOMER",
+  "filenameHints": [
+    "sepidar"
+  ],
+  "headerHints": [
+    "کد مشتری",
+    "نام مشتری"
+  ],
+  "columns": [
+    {
+      "sourceColumn": "کد مشتری",
+      "targetField": "national_id"
+    },
+    {
+      "sourceColumn": "نام مشتری",
+      "targetField": "name"
+    },
+    {
+      "sourceColumn": "تلفن",
+      "targetField": "phone"
+    },
+    {
+      "sourceColumn": "ایمیل",
+      "targetField": "email"
+    },
+    {
+      "sourceColumn": "کد ملی",
+      "targetField": "national_id"
+    },
+    {
+      "sourceColumn": "آدرس",
+      "targetField": "address"
+    }
+  ]
+}
