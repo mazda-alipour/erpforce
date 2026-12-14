@@ -78,7 +78,7 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="panel" style={{ maxWidth: 420, margin: "0 auto" }}>
+    <div className="panel form-narrow">
       <h2>ورود به سامانه</h2>
       {stage === "phone" ? (
         <>
@@ -90,12 +90,14 @@ export default function LoginForm() {
             value={phone}
             onChange={(event) => setPhone(event.target.value)}
           />
-          <button className="btn" style={{ marginTop: 14, width: "100%" }} disabled={busy} onClick={requestCode}>
-            دریافت کد پیامکی
-          </button>
-          <button className="btn secondary" style={{ marginTop: 10, width: "100%" }} disabled={busy} onClick={googleLogin}>
-            ورود با گوگل
-          </button>
+          <div className="form-actions">
+            <button className="btn btn--block" disabled={busy} onClick={requestCode}>
+              دریافت کد پیامکی
+            </button>
+            <button className="btn secondary btn--block" disabled={busy} onClick={googleLogin}>
+              ورود با گوگل
+            </button>
+          </div>
         </>
       ) : (
         <>
@@ -108,9 +110,11 @@ export default function LoginForm() {
             value={code}
             onChange={(event) => setCode(event.target.value)}
           />
-          <button className="btn" style={{ marginTop: 14, width: "100%" }} disabled={busy} onClick={verifyCode}>
-            ورود
-          </button>
+          <div className="form-actions">
+            <button className="btn btn--block" disabled={busy} onClick={verifyCode}>
+              ورود
+            </button>
+          </div>
         </>
       )}
       {notice && <p className="ok">{notice}</p>}

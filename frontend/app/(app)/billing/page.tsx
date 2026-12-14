@@ -101,7 +101,7 @@ export default function BillingPage() {
             طرح <strong>{subscription.planCode}</strong> — وضعیت: {subscription.status}
           </p>
         ) : (
-          <p style={{ color: "var(--muted)" }}>اشتراک فعالی ندارید؛ یکی از طرح‌های زیر را انتخاب کنید.</p>
+          <p className="muted">اشتراک فعالی ندارید؛ یکی از طرح‌های زیر را انتخاب کنید.</p>
         )}
         <button className="btn" disabled={busy || !subscription} onClick={issueAndPay}>
           صدور فاکتور و پرداخت
@@ -120,7 +120,7 @@ export default function BillingPage() {
               </button>
             </div>
           ))}
-          {plans.length === 0 && <p style={{ color: "var(--muted)" }}>طرحی بارگذاری نشد</p>}
+          {plans.length === 0 && <p className="muted">طرحی بارگذاری نشد</p>}
         </div>
       </div>
 
@@ -141,7 +141,7 @@ export default function BillingPage() {
                 </tr>
               ))}
               {invoices.length === 0 && (
-                <tr><td colSpan={2} style={{ color: "var(--muted)" }}>فاکتوری صادر نشده است</td></tr>
+                <tr><td colSpan={2} className="muted">فاکتوری صادر نشده است</td></tr>
               )}
             </tbody>
           </table>

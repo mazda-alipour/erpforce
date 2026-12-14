@@ -43,11 +43,13 @@ export default function CommentModerationPage() {
   return (
     <div className="panel">
       <h2>مدیریت دیدگاه‌ها</h2>
-      <label>وضعیت
-        <select aria-label="وضعیت" value={status} onChange={(event) => setStatus(event.target.value)}>
-          {STATUSES.map((value) => <option key={value} value={value}>{value}</option>)}
-        </select>
-      </label>
+      <div className="filter-bar">
+        <label>وضعیت
+          <select aria-label="وضعیت" value={status} onChange={(event) => setStatus(event.target.value)}>
+            {STATUSES.map((value) => <option key={value} value={value}>{value}</option>)}
+          </select>
+        </label>
+      </div>
       {error && <p className="error">{error}</p>}
       <div className="table-wrap">
         <table>
@@ -60,10 +62,10 @@ export default function CommentModerationPage() {
                 <td>{comment.body}</td>
                 <td>{formatJalali(comment.createdAt)}</td>
                 <td>
-                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                    <button className="btn" disabled={busy} onClick={() => moderate(comment.id, "APPROVED")}>تایید</button>
-                    <button className="btn secondary" disabled={busy} onClick={() => moderate(comment.id, "REJECTED")}>رد</button>
-                    <button className="btn secondary" disabled={busy} onClick={() => moderate(comment.id, "SPAM")}>هرزنامه</button>
+                  <div className="row-actions">
+                    <button className="btn small" disabled={busy} onClick={() => moderate(comment.id, "APPROVED")}>تایید</button>
+                    <button className="btn secondary small" disabled={busy} onClick={() => moderate(comment.id, "REJECTED")}>رد</button>
+                    <button className="btn secondary small" disabled={busy} onClick={() => moderate(comment.id, "SPAM")}>هرزنامه</button>
                   </div>
                 </td>
               </tr>

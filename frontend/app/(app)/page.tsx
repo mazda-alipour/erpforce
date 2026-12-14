@@ -51,7 +51,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="features" aria-label="امکانات" style={{ paddingTop: 12 }}>
+      <section id="features" aria-label="امکانات" className="mt-4">
         <div className="features">
           {FEATURES.map(({ Icon, title, text }) => (
             <div className="feature" key={title}>
@@ -65,7 +65,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="panel" style={{ marginTop: 28 }}>
+      <section className="panel mt-6">
         <h2>تعرفه اشتراک</h2>
         <div className="pricing">
           {PLANS.map((plan) => (
@@ -77,7 +77,7 @@ export default function LandingPage() {
                   <li key={feature}>{feature}</li>
                 ))}
               </ul>
-              <Link href="/billing" className="btn secondary" style={{ alignSelf: "flex-start" }}>انتخاب و پرداخت</Link>
+              <Link href="/billing" className="btn secondary self-start">انتخاب و پرداخت</Link>
             </div>
           ))}
         </div>

@@ -18,6 +18,7 @@ export default async function BlogLayout({ children }: { children: React.ReactNo
   const categories = await listCategories();
   return (
     <>
+      <a className="skip-link" href="#content">رفت‌ن به محتوا</a>
       <header className="blogbar">
         <Brand href="/blog" />
         <nav aria-label="ناوبری وبلاگ">
@@ -31,7 +32,7 @@ export default async function BlogLayout({ children }: { children: React.ReactNo
         </nav>
         <ThemeToggle />
       </header>
-      <main className="container sg-main">{children}</main>
+      <main id="content" className="container sg-main">{children}</main>
       <footer className="site">وبلاگ {SITE_NAME} — مقالات، راهنما و اخبار محصول</footer>
     </>
   );

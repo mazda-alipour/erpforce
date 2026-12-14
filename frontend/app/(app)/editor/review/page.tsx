@@ -54,11 +54,13 @@ export default function ReviewQueuePage() {
   return (
     <div className="panel">
       <h2>صف بازبینی</h2>
-      <label>وضعیت
-        <select aria-label="وضعیت" value={status} onChange={(event) => setStatus(event.target.value)}>
-          {STATUSES.map((value) => <option key={value} value={value}>{value}</option>)}
-        </select>
-      </label>
+      <div className="filter-bar">
+        <label>وضعیت
+          <select aria-label="وضعیت" value={status} onChange={(event) => setStatus(event.target.value)}>
+            {STATUSES.map((value) => <option key={value} value={value}>{value}</option>)}
+          </select>
+        </label>
+      </div>
       {error && <p className="error">{error}</p>}
       <div className="table-wrap">
         <table>
@@ -71,12 +73,12 @@ export default function ReviewQueuePage() {
                 <td>{post.authorName}</td>
                 <td>{formatJalali(post.updatedAt)}</td>
                 <td>
-                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                    <button className="btn" disabled={busy} onClick={() => decide(post.id, "approve")}>تایید</button>
-                    <button className="btn" disabled={busy} onClick={() => decide(post.id, "publish")}>انتشار</button>
-                    <button className="btn secondary" disabled={busy} onClick={() => decide(post.id, "schedule")}>زمان‌بندی</button>
-                    <button className="btn secondary" disabled={busy} onClick={() => decide(post.id, "request-changes")}>نیاز به اصلاح</button>
-                    <button className="btn secondary" disabled={busy} onClick={() => decide(post.id, "reject")}>رد</button>
+                  <div className="row-actions">
+                    <button className="btn small" disabled={busy} onClick={() => decide(post.id, "approve")}>تایید</button>
+                    <button className="btn small" disabled={busy} onClick={() => decide(post.id, "publish")}>انتشار</button>
+                    <button className="btn secondary small" disabled={busy} onClick={() => decide(post.id, "schedule")}>زمان‌بندی</button>
+                    <button className="btn secondary small" disabled={busy} onClick={() => decide(post.id, "request-changes")}>نیاز به اصلاح</button>
+                    <button className="btn secondary small" disabled={busy} onClick={() => decide(post.id, "reject")}>رد</button>
                   </div>
                 </td>
               </tr>

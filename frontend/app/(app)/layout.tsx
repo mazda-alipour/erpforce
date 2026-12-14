@@ -5,8 +5,9 @@ import Topbar from "@/components/Topbar";
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <a className="skip-link" href="#content">رفت‌ن به محتوا</a>
       <Topbar />
-      <main className="container sg-main">{children}</main>
+      <main id="content" className="container sg-main">{children}</main>
       <footer className="site">سامانه یکپارچه مدیریت کسب‌وکار ایرانی — ERPForce</footer>
     </>
   );

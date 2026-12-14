@@ -97,14 +97,14 @@ export default async function PostPage({ params }: { params: { category: string;
         <div className="prose" dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />
 
         {post.tags.length > 0 && (
-          <div className="tag-list" style={{ marginTop: 22 }}>
+          <div className="tag-list mt-4">
             {post.tags.map((tag) => (
               <Link key={tag.slug} href={`/blog/tag/${tag.slug}`}>{tag.name}</Link>
             ))}
           </div>
         )}
 
-        <div style={{ marginTop: 20 }}>
+        <div className="mt-4">
           <PostEngagement slug={post.slug} likes={post.likeCount} />
         </div>
 
@@ -117,7 +117,7 @@ export default async function PostPage({ params }: { params: { category: string;
           </section>
         )}
 
-        <section className="panel" style={{ marginTop: 28 }}>
+        <section className="panel mt-6">
           <h2>خبرنامه</h2>
           <NewsletterForm />
         </section>

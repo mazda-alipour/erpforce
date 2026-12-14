@@ -62,7 +62,7 @@ export default function StatusPanel({ autoRefresh = true }: { autoRefresh?: bool
         <span className={`badge ${overall === "UP" ? "" : "down"}`}>
           {overall === "UP" ? "سالم" : overall === "DEGRADED" ? "مختل" : "..."}
         </span>
-        {checkedAt && <span style={{ color: "var(--muted)" }}> — آخرین بررسی: {formatJalali(new Date(checkedAt * 1000))}</span>}
+        {checkedAt && <span className="muted"> — آخرین بررسی: {formatJalali(new Date(checkedAt * 1000))}</span>}
       </p>
       {error && <p className="error">{error}</p>}
       <div className="table-wrap">
@@ -83,7 +83,7 @@ export default function StatusPanel({ autoRefresh = true }: { autoRefresh?: bool
               </tr>
             ))}
             {services.length === 0 && !error && (
-              <tr><td colSpan={3} style={{ color: "var(--muted)" }}>در حال بررسی...</td></tr>
+              <tr><td colSpan={3} className="muted">در حال بررسی...</td></tr>
             )}
           </tbody>
         </table>

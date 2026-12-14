@@ -4,6 +4,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { IconMail, IconNews, IconOrg, IconPen, IconUsers } from "@/components/Icons";
 import { formatJalali } from "@/lib/jalali";
 import { blogAdmin, type AdminPost, type AuthorViewShape } from "@/lib/blogAdmin";
 
@@ -92,11 +93,26 @@ export default function BlogDashboard() {
       <section className="panel">
         <h2>مدیریت</h2>
         <div className="cards">
-          <Link className="card" href="/editor/review">صف بازبینی</Link>
-          <Link className="card" href="/editor/comments">دیدگاه‌های در انتظار</Link>
-          <Link className="card" href="/editor/authors">نویسندگان</Link>
-          <Link className="card" href="/editor/taxonomy">دسته‌ها و برچسب‌ها</Link>
-          <Link className="card" href="/editor/newsletter">خبرنامه</Link>
+          <Link className="card card--nav" href="/editor/review">
+            <span className="tile tile--soft tile--sm" aria-hidden="true"><IconPen /></span>
+            صف بازبینی
+          </Link>
+          <Link className="card card--nav" href="/editor/comments">
+            <span className="tile tile--soft tile--sm" aria-hidden="true"><IconNews /></span>
+            دیدگاه‌های در انتظار
+          </Link>
+          <Link className="card card--nav" href="/editor/authors">
+            <span className="tile tile--soft tile--sm" aria-hidden="true"><IconUsers /></span>
+            نویسندگان
+          </Link>
+          <Link className="card card--nav" href="/editor/taxonomy">
+            <span className="tile tile--soft tile--sm" aria-hidden="true"><IconOrg /></span>
+            دسته‌ها و برچسب‌ها
+          </Link>
+          <Link className="card card--nav" href="/editor/newsletter">
+            <span className="tile tile--soft tile--sm" aria-hidden="true"><IconMail /></span>
+            خبرنامه
+          </Link>
         </div>
       </section>
     </>

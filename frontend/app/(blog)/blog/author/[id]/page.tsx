@@ -26,7 +26,7 @@ export default async function AuthorPage({ params }: { params: { id: string } })
         <h1>{author.displayName}</h1>
         {author.jobTitle && <p className="post-meta">{author.jobTitle}</p>}
         {author.bio && <p>{author.bio}</p>}
-        <div className="post-meta" style={{ marginTop: 8 }}>
+        <div className="post-meta mt-2">
           {author.websiteUrl && <a href={author.websiteUrl} rel="me nofollow noopener">وب‌سایت</a>}
           {author.twitterHandle && <a href={`https://twitter.com/${author.twitterHandle}`} rel="me nofollow noopener">توییتر</a>}
           {author.linkedinUrl && <a href={author.linkedinUrl} rel="me nofollow noopener">لینکدین</a>}

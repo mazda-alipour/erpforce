@@ -52,7 +52,7 @@ export default function AuthorsAdminPage() {
                   <td>{author.displayName}</td>
                   <td><span className="post-meta">{author.userId}</span></td>
                   <td>
-                    <button className="btn" disabled={busy} onClick={() => act(() => blogAdmin.approveAuthor(author.userId))}>تایید</button>
+                    <button className="btn small" disabled={busy} onClick={() => act(() => blogAdmin.approveAuthor(author.userId))}>تایید</button>
                   </td>
                 </tr>
               ))}
@@ -73,10 +73,10 @@ export default function AuthorsAdminPage() {
                   <td>{author.kind}</td>
                   <td><span className="badge">{author.status}</span></td>
                   <td>
-                    <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                      <button className="btn secondary" disabled={busy} onClick={() => act(() => blogAdmin.approveAuthor(author.userId))}>تایید</button>
-                      <button className="btn secondary" disabled={busy} onClick={() => act(() => blogAdmin.promoteAuthor(author.userId))}>ارتقا به کارمند</button>
-                      <button className="btn secondary" disabled={busy} onClick={() => act(() => blogAdmin.suspendAuthor(author.userId))}>تعلیق</button>
+                    <div className="row-actions">
+                      <button className="btn secondary small" disabled={busy} onClick={() => act(() => blogAdmin.approveAuthor(author.userId))}>تایید</button>
+                      <button className="btn secondary small" disabled={busy} onClick={() => act(() => blogAdmin.promoteAuthor(author.userId))}>ارتقا به کارمند</button>
+                      <button className="btn secondary small" disabled={busy} onClick={() => act(() => blogAdmin.suspendAuthor(author.userId))}>تعلیق</button>
                     </div>
                   </td>
                 </tr>

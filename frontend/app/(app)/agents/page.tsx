@@ -152,7 +152,7 @@ export default function AgentsPage() {
 
       <div className="panel">
         <h2>تاییدهای در انتظار (اقدامات بحرانی)</h2>
-        {approvals.length === 0 && <p style={{ color: "var(--muted)" }}>موردی در انتظار تایید نیست</p>}
+        {approvals.length === 0 && <p className="muted">موردی در انتظار تایید نیست</p>}
         <div className="table-wrap">
           <table>
             <thead>
@@ -164,8 +164,10 @@ export default function AgentsPage() {
                   <td>{approval.tool}</td>
                   <td style={{ whiteSpace: "pre-wrap", maxWidth: 380 }}>{JSON.stringify(approval.args)}</td>
                   <td>
-                    <button className="btn" style={{ marginInlineEnd: 6 }} disabled={busy} onClick={() => decide(approval.id, true)}>تایید</button>
-                    <button className="btn danger" disabled={busy} onClick={() => decide(approval.id, false)}>رد</button>
+                    <div className="row-actions">
+                      <button className="btn small" disabled={busy} onClick={() => decide(approval.id, true)}>تایید</button>
+                      <button className="btn danger small" disabled={busy} onClick={() => decide(approval.id, false)}>رد</button>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -188,12 +190,12 @@ export default function AgentsPage() {
                   <td><span className={`badge ${run.status === "COMPLETED" ? "" : "pending"}`}>{run.status}</span></td>
                   <td style={{ maxWidth: 420, whiteSpace: "pre-wrap" }}>{run.answer || run.error || "-"}</td>
                   <td>
-                    <button className="btn danger" onClick={() => kill(run.id)}>توقف</button>
+                    <button className="btn danger small" onClick={() => kill(run.id)}>توقف</button>
                   </td>
                 </tr>
               ))}
               {runs.length === 0 && (
-                <tr><td colSpan={4} style={{ color: "var(--muted)" }}>اجرایی ثبت نشده</td></tr>
+                <tr><td colSpan={4} className="muted">اجرایی ثبت نشده</td></tr>
               )}
             </tbody>
           </table>

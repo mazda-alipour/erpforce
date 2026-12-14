@@ -46,7 +46,7 @@ export default function TaxonomyPage() {
         <h2>دسته‌بندی‌ها</h2>
         {error && <p className="error">{error}</p>}
         <form
-          style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}
+          className="filter-bar"
           onSubmit={(event) => {
             event.preventDefault();
             if (!categoryName.trim()) return;
@@ -79,7 +79,7 @@ export default function TaxonomyPage() {
       <div className="panel">
         <h2>برچسب‌ها</h2>
         <form
-          style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}
+          className="filter-bar"
           onSubmit={(event) => {
             event.preventDefault();
             if (!tagName.trim()) return;
@@ -103,7 +103,7 @@ export default function TaxonomyPage() {
                   <td><span className="post-meta">{tag.slug}</span></td>
                   <td>{tag.publishedPosts}</td>
                   <td>
-                    <button className="btn secondary" disabled={busy || tag.publishedPosts > 0} onClick={() => guard(() => blogAdmin.deleteTag(tag.slug))}>حذف</button>
+                    <button className="btn secondary small" disabled={busy || tag.publishedPosts > 0} onClick={() => guard(() => blogAdmin.deleteTag(tag.slug))}>حذف</button>
                   </td>
                 </tr>
               ))}

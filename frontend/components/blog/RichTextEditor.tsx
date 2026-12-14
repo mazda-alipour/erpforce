@@ -32,7 +32,7 @@ export default function RichTextEditor({
     editorProps: { attributes: { class: "prose", dir: "rtl" } },
   });
 
-  if (!editor) return <div className="panel">در حال بارگذاری ویرایشگر...</div>;
+  if (!editor) return <p className="muted">در حال بارگذاری ویرایشگر...</p>;
 
   const button = (label: string, run: () => void, active = false) => (
     <button type="button" className={`btn secondary${active ? " active" : ""}`} title={label} aria-label={label} onClick={run}>
@@ -54,8 +54,8 @@ export default function RichTextEditor({
   }
 
   return (
-    <div className="panel">
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10 }}>
+    <div className="rte">
+      <div className="editor-toolbar">
         {button("پررنگ", () => editor.chain().focus().toggleBold().run(), editor.isActive("bold"))}
         {button("کج", () => editor.chain().focus().toggleItalic().run(), editor.isActive("italic"))}
         {button("تیتر ۲", () => editor.chain().focus().toggleHeading({ level: 2 }).run(), editor.isActive("heading", { level: 2 }))}

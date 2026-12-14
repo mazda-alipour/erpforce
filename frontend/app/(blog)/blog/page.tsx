@@ -25,26 +25,26 @@ export default async function BlogIndex({ searchParams }: { searchParams: { page
       <section className="blog-hero">
         <h1>وبلاگ و دانش‌نامه</h1>
         <p>راهنماها، تجربه‌ها و اخبار محصول؛ نوشته‌ی تیم ما و نویسندگان تاییدشده.</p>
-        <div style={{ marginTop: 16, display: "grid", gap: 12, maxWidth: 560 }}>
+        <div className="stack mt-4">
           <SearchBox />
           <NewsletterForm compact />
         </div>
       </section>
 
       {featured && (
-        <section style={{ marginBottom: 28 }}>
-          <h2 style={{ fontSize: 18 }}>مطلب ویژه</h2>
+        <section className="mb-6">
+          <h2 className="h-md">مطلب ویژه</h2>
           <PostGrid posts={[featured]} />
         </section>
       )}
 
       <section>
-        <h2 style={{ fontSize: 18 }}>تازه‌ترین مطالب</h2>
+        <h2 className="h-md">تازه‌ترین مطالب</h2>
         <PostGrid posts={rest.length > 0 ? rest : result.content} />
         <Pager base="/blog" page={result.page} totalPages={result.totalPages} />
       </section>
 
-      <section style={{ marginTop: 28 }} className="panel">
+      <section className="panel mt-4">
         <h2>عضویت در خبرنامه</h2>
         <p className="post-meta">مقالات تازه را در ایمیل خود دریافت کنید. اشتراک با تایید ایمیل فعال می‌شود.</p>
         <NewsletterForm />

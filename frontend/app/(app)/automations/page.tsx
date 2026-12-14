@@ -115,30 +115,38 @@ export default function AutomationsPage() {
                   </span>
                 </td>
                 <td>
-                  <button className="btn secondary" style={{ marginInlineEnd: 6 }} disabled={busy} onClick={() => runManually(rule.id)}>اجرا</button>
-                  <button className="btn danger" onClick={() => remove(rule.id)}>حذف</button>
+                  <div className="row-actions">
+                    <button className="btn secondary small" disabled={busy} onClick={() => runManually(rule.id)}>اجرا</button>
+                    <button className="btn danger small" onClick={() => remove(rule.id)}>حذف</button>
+                  </div>
                 </td>
               </tr>
             ))}
             {rules.length === 0 && (
-              <tr><td colSpan={5} style={{ color: "var(--muted)" }}>قاعده‌ای تعریف نشده است</td></tr>
+              <tr><td colSpan={5} className="muted">قاعده‌ای تعریف نشده است</td></tr>
             )}
           </tbody>
         </table>
       </div>
 
-      <h3 style={{ fontSize: 16, marginTop: 18 }}>قاعده جدید</h3>
-      <label htmlFor="rule-name">نام</label>
-      <input id="rule-name" value={name} onChange={(event) => setName(event.target.value)} />
-      <label htmlFor="rule-event">رویداد</label>
-      <input id="rule-event" value={eventType} onChange={(event) => setEventType(event.target.value)} />
-      <label htmlFor="rule-action">اقدام</label>
-      <select id="rule-action" value={actionType} onChange={(event) => setActionType(event.target.value)}>
-        <option value="log_event">ثبت رویداد</option>
-        <option value="send_notification">ارسال اطلاع‌رسانی</option>
-        <option value="webhook_call">فراخوانی وب‌هوک</option>
-      </select>
-      <button className="btn" style={{ marginTop: 12 }} disabled={busy} onClick={create}>ایجاد قاعده</button>
+      <div className="form-section">
+        <h3>قاعده جدید</h3>
+        <div className="field-grid">
+          <label htmlFor="rule-name">نام</label>
+          <input id="rule-name" value={name} onChange={(event) => setName(event.target.value)} />
+          <label htmlFor="rule-event">رویداد</label>
+          <input id="rule-event" value={eventType} onChange={(event) => setEventType(event.target.value)} />
+          <label htmlFor="rule-action">اقدام</label>
+          <select id="rule-action" value={actionType} onChange={(event) => setActionType(event.target.value)}>
+            <option value="log_event">ثبت رویداد</option>
+            <option value="send_notification">ارسال اطلاع‌رسانی</option>
+            <option value="webhook_call">فراخوانی وب‌هوک</option>
+          </select>
+        </div>
+        <div className="form-actions">
+          <button className="btn" disabled={busy} onClick={create}>ایجاد قاعده</button>
+        </div>
+      </div>
     </div>
   );
 }

@@ -157,51 +157,63 @@ export default function ImportWizard() {
       {result && <p className="ok">{result}</p>}
 
       {step === 0 && (
-        <div>
-          <label htmlFor="file">فایل اکسل یا CSV</label>
-          <input
-            id="file"
-            ref={fileInput}
-            type="file"
-            accept=".csv,.xlsx,.xls"
-            onChange={(event) => setFile(event.target.files?.[0] || null)}
-          />
-          <label htmlFor="entity-type">نوع داده</label>
-          <select id="entity-type" value={entityType} onChange={(event) => setEntityType(event.target.value)}>
-            {ENTITY_TYPES.map((type) => (
-              <option key={type} value={type}>{type}</option>
-            ))}
-          </select>
-          <button className="btn" style={{ marginTop: 12 }} disabled={busy} onClick={upload}>
-            بارگذاری و تشخیص قالب
-          </button>
+        <div className="field-grid">
+          <div>
+            <label htmlFor="file">فایل اکسل یا CSV</label>
+            <input
+              id="file"
+              ref={fileInput}
+              type="file"
+              accept=".csv,.xlsx,.xls"
+              onChange={(event) => setFile(event.target.files?.[0] || null)}
+            />
+          </div>
+          <div>
+            <label htmlFor="entity-type">نوع داده</label>
+            <select id="entity-type" value={entityType} onChange={(event) => setEntityType(event.target.value)}>
+              {ENTITY_TYPES.map((type) => (
+                <option key={type} value={type}>{type}</option>
+              ))}
+            </select>
+          </div>
+          <div className="form-actions">
+            <button className="btn" disabled={busy} onClick={upload}>
+              بارگذاری و تشخیص قالب
+            </button>
+          </div>
         </div>
       )}
 
       {step === 1 && session && (
         <div>
           <p>فایل تشخیص داده شد: <strong>{session.adapterCode}</strong> ({session.totalRows} ردیف)</p>
-          <button className="btn" disabled={busy} onClick={loadPreview}>ادامه به نگاشت ستون‌ها</button>
+          <div className="form-actions">
+            <button className="btn" disabled={busy} onClick={loadPreview}>ادامه به نگاشت ستون‌ها</button>
+          </div>
         </div>
       )}
 
       {step === 2 && (
         <div>
           <p>ستون فایل را به فیلد استاندارد متصل کنید:</p>
-          {headers.map((header) => (
-            <div key={header}>
-              <label htmlFor={`map-${header}`}>{header}</label>
-              <input
-                id={`map-${header}`}
-                placeholder="مثلا name یا sale_price (خالی = نادیده)"
-                value={mappings[header] || ""}
-                onChange={(event) => setMappings({ ...mappings, [header]: event.target.value })}
-              />
-            </div>
-          ))}
-          <button className="btn" style={{ marginTop: 12 }} disabled={busy} onClick={applyMapping}>
-            اعمال نگاشت
-          </button>
+          <div className="field-grid">
+            {headers.map((header) => (
+              <div key={header}>
+                <label htmlFor={`map-${header}`}>{header}</label>
+                <input
+                  id={`map-${header}`}
+                  placeholder="مثلا name یا sale_price (خالی = نادیده)"
+                  value={mappings[header] || ""}
+                  onChange={(event) => setMappings({ ...mappings, [header]: event.target.value })}
+                />
+              </div>
+            ))}
+          </div>
+          <div className="form-actions">
+            <button className="btn" disabled={busy} onClick={applyMapping}>
+              اعمال نگاشت
+            </button>
+          </div>
         </div>
       )}
 
@@ -223,9 +235,11 @@ export default function ImportWizard() {
               </tbody>
             </table>
           </div>
-          <button className="btn" style={{ marginTop: 12 }} disabled={busy} onClick={validate}>
-            اعتبارسنجی همه ردیف‌ها
-          </button>
+          <div className="form-actions">
+            <button className="btn" disabled={busy} onClick={validate}>
+              اعتبارسنجی همه ردیف‌ها
+            </button>
+          </div>
         </div>
       )}
 
@@ -234,13 +248,15 @@ export default function ImportWizard() {
           <p>
             معتبر: {String(validation.valid)} — نامعتبر: {String(validation.invalid)}
           </p>
-          <button
-            className="btn"
-            disabled={busy || Number(validation.invalid) > 0 || !session}
-            onClick={commit}
-          >
-            ثبت نهایی در سرویس مقصد
-          </button>
+          <div className="form-actions">
+            <button
+              className="btn"
+              disabled={busy || Number(validation.invalid) > 0 || !session}
+              onClick={commit}
+            >
+              ثبت نهایی در سرویس مقصد
+            </button>
+          </div>
         </div>
       )}
     </div>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { formatJalali, toPersianDigits } from "@/lib/jalali";
+import { IconBox, IconCart, IconCard, IconUsers } from "@/components/Icons";
 
 interface Overview {
   customers: number;
@@ -21,21 +22,39 @@ export default function DashboardPage() {
       .catch((exc) => setError((exc as Error).message));
   }, []);
 
+  const stats = overview
+    ? [
+        { label: "مشتریان", value: overview.customers, Icon: IconUsers },
+        { label: "کالاها", value: overview.products, Icon: IconBox },
+        { label: "فاکتورها", value: overview.invoices, Icon: IconCart },
+        { label: "فروش کل", value: overview.sales_revenue, unit: "تومان", Icon: IconCard },
+      ]
+    : [];
+
   return (
     <div>
       <div className="panel">
         <h2>داشبورد</h2>
-        <p style={{ color: "var(--muted)" }}>
+        <p className="muted">
           امروز: {formatJalali(new Date())} — {toPersianDigits(new Date().getFullYear())}
         </p>
         {error && <p className="error">{error}</p>}
       </div>
+
       {overview && (
-        <div className="cards">
-          <div className="card"><h3>مشتریان</h3><p>{toPersianDigits(overview.customers)}</p></div>
-          <div className="card"><h3>کالاها</h3><p>{toPersianDigits(overview.products)}</p></div>
-          <div className="card"><h3>فاکتورها</h3><p>{toPersianDigits(overview.invoices)}</p></div>
-          <div className="card"><h3>فروش کل</h3><p>{toPersianDigits(overview.sales_revenue)}</p></div>
+        <div className="stat-grid">
+          {stats.map(({ label, value, unit, Icon }) => (
+            <div className="stat-card" key={label}>
+              <div>
+                <p className="stat-card__label">{label}</p>
+                <p className="stat-card__value">
+                  {toPersianDigits(value)}
+                  {unit && <small> {unit}</small>}
+                </p>
+              </div>
+              <span className="tile tile--soft" aria-hidden="true"><Icon /></span>
+            </div>
+          ))}
         </div>
       )}
     </div>

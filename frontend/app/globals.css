@@ -462,6 +462,7 @@ h1, h2, h3, h4 { color: var(--text); font-weight: 700; line-height: 1.5; }
 .btn.danger:hover { filter: brightness(1.05); }
 
 .btn.small { min-height: 34px; padding: 6px 14px; font-size: var(--text-xs); }
+.btn--block { width: 100%; }
 
 /* active state for toggle-style buttons (editor toolbars) */
 .btn.active,
@@ -518,8 +519,12 @@ h1, h2, h3, h4 { color: var(--text); font-weight: 700; line-height: 1.5; }
   gap: var(--space-4);
 }
 
-/* dashboards wrap the plain .card grid a bit denser */
-.cards .card p { font-size: var(--text-xl); font-weight: 700; color: var(--text); }
+/* a card used as a link (management shortcuts) */
+.card--nav {
+  flex-direction: row; align-items: center; gap: var(--space-3);
+  font-weight: 700; color: var(--text);
+}
+.card--nav:hover { transform: translateY(-3px); box-shadow: var(--glass-highlight), var(--shadow-hover); text-decoration: none; }
 
 /* stat card: label + big value + icon tile */
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-4); }
@@ -677,6 +682,48 @@ input:focus, select:focus, textarea:focus {
 }
 textarea { min-height: 96px; resize: vertical; }
 
+/* checkboxes must not inherit the 46px full-width field sizing */
+input[type="checkbox"], input[type="radio"] {
+  width: 18px; height: 18px; min-height: 0; padding: 0;
+  accent-color: var(--brand-2); flex: none; cursor: pointer;
+}
+.check {
+  display: flex; align-items: center; gap: var(--space-2);
+  margin: var(--space-3) 0; font-weight: 500; color: var(--text-2); cursor: pointer;
+}
+
+/* scaffolding for the long forms (post editor, wizard, admin) */
+.field-grid { display: grid; gap: var(--space-4); }
+.field-grid label { margin-top: 0; }
+.field-grid--two { grid-template-columns: 1fr; }
+@media (min-width: 720px) { .field-grid--two { grid-template-columns: 1fr 1fr; } }
+.field-grid--three { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+
+.form-section {
+  margin-top: var(--space-4); padding: clamp(14px, 3vw, 22px);
+  background: var(--glass-bg); border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.form-section h3 { margin: 0 0 var(--space-3); font-size: var(--text-md); }
+.form-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.form-narrow { max-width: 440px; margin-inline: auto; }
+
+.filter-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); margin-bottom: var(--space-4); }
+.filter-bar label { margin: 0; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.muted { color: var(--text-muted); }
+.badge-set { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* small layout utilities (kept to what the pages actually use) */
+.mt-2 { margin-top: var(--space-2); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.mb-6 { margin-bottom: var(--space-6); }
+.h-md { font-size: var(--text-lg); }
+.stack { display: grid; gap: var(--space-3); max-width: 560px; }
+.self-start { align-self: flex-start; }
+
 /* ==========================================================================
    Tables
    ========================================================================== */
@@ -724,6 +771,9 @@ tbody tr:last-child td { border-bottom: 0; }
 }
 
 .chat { display: flex; flex-direction: column; gap: var(--space-2); max-height: 400px; overflow-y: auto; }
+.chat-form { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
+.chat-form input { flex: 1 1 auto; min-width: 0; }
+.chat-form .btn { flex: none; }
 .bubble {
   padding: 10px 14px; border-radius: var(--radius-md); max-width: 80%;
   font-size: var(--text-sm); border: 1px solid var(--border);
@@ -837,12 +887,28 @@ footer.site {
 /* ==========================================================================
    Editor (rich text) helpers
    ========================================================================== */
-.editor-toolbar { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: var(--space-2); }
+.rte {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-strong);
+  overflow: hidden;
+}
+.rte .ProseMirror { padding: var(--space-4); min-height: 280px; outline: none; }
+.rte .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder); float: inline-start; color: var(--text-muted); pointer-events: none; height: 0;
+}
+.editor-toolbar {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
 .editor-toolbar button {
   min-height: 34px; padding: 4px 12px; cursor: pointer;
   background: var(--glass-bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
   color: var(--text-2); font: 600 var(--text-xs) var(--font-sans);
 }
+.editor-toolbar button:hover { background: var(--glass-bg-strong); color: var(--text); }
 .editor-toolbar button.is-active { background: var(--brand-gradient); color: var(--text-on-brand); border-color: transparent; }
 
 /* ==========================================================================
@@ -857,6 +923,18 @@ footer.site {
 @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: var(--radius-xs); }
+
+::selection { background: var(--brand-1); color: var(--text-on-brand); }
+
+.skip-link {
+  position: absolute; z-index: 100;
+  inset-block-start: 10px; inset-inline-start: -9999px;
+  padding: 9px 18px; border-radius: var(--radius-pill);
+  background: var(--brand-gradient); color: var(--text-on-brand);
+  font-weight: 700; font-size: var(--text-sm);
+  box-shadow: var(--glow-brand);
+}
+.skip-link:focus { inset-inline-start: 14px; text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

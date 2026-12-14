@@ -92,23 +92,24 @@ export default function ResourcePage({
                 ))}
                 {extraRowActions && (
                   <td>
-                    {extraRowActions.map((action) => (
-                      <button
-                        key={action.label}
-                        className="btn secondary"
-                        style={{ marginInlineEnd: 6 }}
-                        onClick={() => rowAction(`/gateway/${service}${action.path(row)}`, action.method || "POST")}
-                      >
-                        {action.label}
-                      </button>
-                    ))}
+                    <div className="row-actions">
+                      {extraRowActions.map((action) => (
+                        <button
+                          key={action.label}
+                          className="btn secondary small"
+                          onClick={() => rowAction(`/gateway/${service}${action.path(row)}`, action.method || "POST")}
+                        >
+                          {action.label}
+                        </button>
+                      ))}
+                    </div>
                   </td>
                 )}
               </tr>
             ))}
             {rows.length === 0 && (
               <tr>
-                <td colSpan={columns.length + (extraRowActions ? 1 : 0)} style={{ color: "var(--muted)" }}>
+                <td colSpan={columns.length + (extraRowActions ? 1 : 0)} className="muted">
                   موردی ثبت نشده است
                 </td>
               </tr>
@@ -118,22 +119,26 @@ export default function ResourcePage({
       </div>
 
       {createPath && createFields && (
-        <div style={{ marginTop: 18 }}>
-          <h3 style={{ fontSize: 16 }}>ثبت جدید</h3>
-          {createFields.map((field) => (
-            <div key={field.key}>
-              <label htmlFor={`field-${field.key}`}>{field.label}</label>
-              <input
-                id={`field-${field.key}`}
-                type={field.type || "text"}
-                value={form[field.key] || ""}
-                onChange={(event) => setForm({ ...form, [field.key]: event.target.value })}
-              />
-            </div>
-          ))}
-          <button className="btn" style={{ marginTop: 12 }} disabled={busy} onClick={create}>
-            ذخیره
-          </button>
+        <div className="form-section">
+          <h3>ثبت جدید</h3>
+          <div className="field-grid">
+            {createFields.map((field) => (
+              <div key={field.key}>
+                <label htmlFor={`field-${field.key}`}>{field.label}</label>
+                <input
+                  id={`field-${field.key}`}
+                  type={field.type || "text"}
+                  value={form[field.key] || ""}
+                  onChange={(event) => setForm({ ...form, [field.key]: event.target.value })}
+                />
+              </div>
+            ))}
+          </div>
+          <div className="form-actions">
+            <button className="btn" disabled={busy} onClick={create}>
+              ذخیره
+            </button>
+          </div>
         </div>
       )}
     </div>

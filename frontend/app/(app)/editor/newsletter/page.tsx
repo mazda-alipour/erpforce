@@ -48,7 +48,7 @@ export default function NewsletterAdminPage() {
   return (
     <div className="panel">
       <h2>خبرنامه</h2>
-      <div style={{ display: "flex", gap: 10, alignItems: "flex-end", flexWrap: "wrap" }}>
+      <div className="filter-bar">
         <label>وضعیت
           <select aria-label="وضعیت" value={status} onChange={(event) => setStatus(event.target.value)}>
             {STATUSES.map((value) => <option key={value || "all"} value={value}>{value || "همه"}</option>)}

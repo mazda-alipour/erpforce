@@ -51,7 +51,7 @@ export default function SupportChat() {
         ))}
         {busy && <div className="bubble bot">در حال نوشتن...</div>}
       </div>
-      <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
+      <div className="chat-form">
         <input
           aria-label="پیام"
           value={input}
