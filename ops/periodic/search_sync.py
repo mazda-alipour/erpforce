@@ -33,8 +33,8 @@ def fetch_published(env: EnvFile) -> list[dict]:
     docs: list[dict] = []
     page = 0
     while True:
-        body = http.get_json(f"{base}/api/v1/blog/public/posts?size={PAGE_SIZE}&page={page}&status=PUBLISHED")
-        items = body.get("items", body) if isinstance(body, dict) else body
+        body = http.get_json(f"{base}/api/v1/blog/public/posts?size={PAGE_SIZE}&page={page}")
+        items = body.get("content", []) if isinstance(body, dict) else body
         docs.extend(items)
         if len(items) < PAGE_SIZE:
             return docs

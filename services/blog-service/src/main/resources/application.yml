@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: blog-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:blogdb;DB_CLOSE_DELAY=-1}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.h2.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+
+server:
+  port: ${SERVER_PORT:8114}
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+erp:
+  jwt:
+    secret: ${JWT_SECRET:change-me-jwt-secret-at-least-32-bytes-long}
+    issuer: ${JWT_ISSUER:erp-auth}
+  internal:
+    token: ${INTERNAL_SERVICE_TOKEN:}
+  blog:
+    # public site + CDN, used for canonical URLs, sitemap and feeds
+    site-url: ${NEXT_PUBLIC_BLOG_URL:http://localhost:3300/blog}
+    cdn-base-url: ${MINIO_CDN_PUBLIC_URL:http://localhost:8081/cdn}
+    comments-enabled: ${BLOG_COMMENTS_ENABLED:true}
+    comment-moderation: ${BLOG_COMMENT_MODERATION:always}
+    newsletter-enabled: ${BLOG_NEWSLETTER_ENABLED:true}
+    ai-assist-enabled: ${BLOG_AI_ASSIST_ENABLED:true}
+    slug-max-length: ${BLOG_SLUG_MAX_LENGTH:60}
+    feed-size: ${BLOG_FEED_SIZE:30}
+    indexable-tag-min-posts: ${BLOG_INDEXABLE_TAG_MIN_POSTS:3}
+    token-secret: ${BLOG_TOKEN_SECRET:}
+    comment-ip-salt: ${COMMENT_IP_SALT:}
+    publish-interval-ms: 60000
+    search:
+      enabled: ${SEARCH_ENABLED:true}
+      url: ${ELASTIC_URL:http://elasticsearch:9200}
+      username: ${ELASTIC_USERNAME:}
+      password: ${ELASTIC_PASSWORD:}
+      index-prefix: ${ELASTIC_INDEX_PREFIX:erp_blog}
+    ai:
+      base-url: ${AI_BASE_URL:}
+      api-key: ${AI_API_KEY:}
+      model: ${AI_MODEL:}
+    mail:
+      resend-api-key: ${RESEND_API_KEY:}
+      from: ${MAIL_FROM:}
+      reply-to: ${MAIL_REPLY_TO:}
+      site-name: ${SITE_NAME:ERP}

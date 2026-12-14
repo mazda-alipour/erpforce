@@ -19,4 +19,5 @@ COPY --from=build /workspace/automation-office-service/target/automation-office-
 COPY --from=build /workspace/billing-service/target/billing-service.jar /workspace/billing-service/target/billing-service.jar
 COPY --from=build /workspace/reporting-service/target/reporting-service.jar /workspace/reporting-service/target/reporting-service.jar
 COPY --from=build /workspace/support-service/target/support-service.jar /workspace/support-service/target/support-service.jar
+COPY --from=build /workspace/blog-service/target/blog-service.jar /workspace/blog-service/target/blog-service.jar
 ENV SERVICE_NAME=unknown

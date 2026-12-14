@@ -11,3 +11,4 @@ CREATE DATABASE integration_db;
 CREATE DATABASE billing_db;
 CREATE DATABASE reporting_db;
 CREATE DATABASE support_db;
+CREATE DATABASE blog_db;

@@ -148,6 +148,8 @@ services:
       BILLING_SERVICE_URL: http://billing-service:8111
       REPORTING_SERVICE_URL: http://reporting-service:8112
       SUPPORT_SERVICE_URL: http://support-service:8113
+      BLOG_SERVICE_URL: http://blog-service:8114
+      PUBLIC_READ_ROUTES: ${PUBLIC_READ_ROUTES:-blog:public}
       HEALTH_CHECK_INTERVAL: ${SCHEDULER_HEALTH_INTERVAL:-60}
       STATISTICS_INTERVAL: ${SCHEDULER_STATS_INTERVAL:-300}
       STOCK_ALERT_INTERVAL: ${SCHEDULER_STOCK_ALERT_INTERVAL:-600}
@@ -521,6 +523,52 @@ services:
         condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:8113/api/v1/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  blog-service:
+    build: ./services
+    working_dir: /workspace
+    entrypoint: ["java", "-jar", "blog-service/target/blog-service.jar"]
+    environment:
+      SERVICE_NAME: blog-service
+      SERVER_PORT: ${BLOG_SERVICE_PORT:-8114}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/blog_db
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-erp}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-erp_dev_password}
+      JWT_SECRET: ${JWT_SECRET:-change-me-jwt-secret-at-least-32-bytes}
+      JWT_ISSUER: ${JWT_ISSUER:-erp-auth}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-}
+      NEXT_PUBLIC_BLOG_URL: ${NEXT_PUBLIC_BLOG_URL:-http://localhost:3300}
+      MINIO_CDN_PUBLIC_URL: ${MINIO_CDN_PUBLIC_URL:-http://localhost:8081/cdn}
+      BLOG_COMMENTS_ENABLED: ${BLOG_COMMENTS_ENABLED:-true}
+      BLOG_COMMENT_MODERATION: ${BLOG_COMMENT_MODERATION:-always}
+      BLOG_NEWSLETTER_ENABLED: ${BLOG_NEWSLETTER_ENABLED:-true}
+      BLOG_AI_ASSIST_ENABLED: ${BLOG_AI_ASSIST_ENABLED:-true}
+      BLOG_SLUG_MAX_LENGTH: ${BLOG_SLUG_MAX_LENGTH:-60}
+      BLOG_TOKEN_SECRET: ${BLOG_TOKEN_SECRET:-}
+      COMMENT_IP_SALT: ${COMMENT_IP_SALT:-}
+      SEARCH_ENABLED: ${SEARCH_ENABLED:-true}
+      ELASTIC_URL: ${ELASTIC_URL:-http://elasticsearch:9200}
+      ELASTIC_USERNAME: ${ELASTIC_USERNAME:-}
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD:-}
+      ELASTIC_INDEX_PREFIX: ${ELASTIC_INDEX_PREFIX:-erp_blog}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      MAIL_REPLY_TO: ${MAIL_REPLY_TO:-}
+      SITE_NAME: ${SITE_NAME:-ERP}
+    ports:
+      - "${BLOG_SERVICE_HOST_PORT:-8114}:8114"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8114/api/v1/health || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 12
