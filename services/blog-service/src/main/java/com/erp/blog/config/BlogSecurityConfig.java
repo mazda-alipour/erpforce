@@ -4,14 +4,14 @@
 // {service}/api/v1/{path} — so this service's controllers live directly under
 // /api/v1 (there is no extra "blog" segment in the backend paths):
 //
-//   * anonymous readers   → /api/v1/public/**   (GET for reads, POST for comment,
-//     newsletter opt-in and the view counter);
-//   * staff / approved authors → everything else (JWT + a blog.* permission).
-// The ops watchdog calls /api/v1/internal/publish-due and proves itself with
-// X-Internal-Token instead of a user JWT.
-//
-// Order matters: the route rules below are scanned first-match-wins, so the
-// specific prefixes must come before the catch-all /api/v1/ rule.
+//   * anonymous readers → /api/v1/public/** (GET reads, POST comment, newsletter
+//     opt-in, view/like counters);
+//   * the ops watchdog → /api/v1/internal/publish-due, proving itself with
+//     X-Internal-Token inside the controller;
+//   * everything else needs a bearer token. Fine-grained rights (blog.write,
+//     blog.review, blog.admin) are checked in the service layer, so an approved
+//     contributor can write while only an editor can publish — the same pattern
+//     the other services use.
 package com.erp.blog.config;
 
 import com.erp.shared.security.AuthFilter;
@@ -31,22 +31,12 @@ public class BlogSecurityConfig {
                 new AuthFilter.RouteRule("GET", "/api/v1/health", null, true),
                 new AuthFilter.RouteRule("GET", "/api-docs", null, true),
                 new AuthFilter.RouteRule("GET", "/swagger-ui", null, true),
-                // public site: reads, comments, newsletter, view counter
+                // public site: reads, comments, newsletter, view/like counters
                 new AuthFilter.RouteRule("*", "/api/v1/public/*", null, true),
-                // watchdog endpoint: guarded by X-Internal-Token inside the controller
+                // watchdog: guarded by X-Internal-Token in the controller
                 new AuthFilter.RouteRule("POST", "/api/v1/internal/publish-due", null, true),
-                // editorial surface (review decisions, queues, comment moderation)
-                new AuthFilter.RouteRule("*", "/api/v1/review/", "blog.review", false),
-                new AuthFilter.RouteRule("*", "/api/v1/comments/", "blog.review", false),
-                // administration: author approval, newsletter, taxonomy, statistics
-                new AuthFilter.RouteRule("*", "/api/v1/authors/", "blog.admin", false),
-                new AuthFilter.RouteRule("*", "/api/v1/stats/", "blog.admin", false),
-                new AuthFilter.RouteRule("*", "/api/v1/newsletter/", "blog.admin", false),
-                new AuthFilter.RouteRule("*", "/api/v1/categories/", "blog.admin", false),
-                new AuthFilter.RouteRule("*", "/api/v1/tags/", "blog.admin", false),
-                // authoring: approved contributors write, staff publish
-                new AuthFilter.RouteRule("*", "/api/v1/author/", "blog.write", false),
-                new AuthFilter.RouteRule("*", "/api/v1/", "blog.write", false)
+                // everything else requires a valid token
+                new AuthFilter.RouteRule("*", "/api/v1/", null, false)
         );
         return SecurityConfigSupport.authFilter(verifier, rules);
     }
