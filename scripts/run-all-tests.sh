@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-source /home/z/my-project/tools/env.sh 2>/dev/null || true
+# Local maven/JDK only when present; the Java build needs JDK 21 (Mockito/ByteBuddy)
+if [ -d /usr/lib/jvm/java-21-openjdk-amd64 ]; then export JAVA_HOME=${JAVA_HOME:-/usr/lib/jvm/java-21-openjdk-amd64}; fi
 
 echo "== Python core tests =="
 (cd "$ROOT/core" && python3 -m pytest -q)
 
+echo "== Python ops tests (provisioning + periodic tasks) =="
+python3 -m pytest "$ROOT/ops/tests" -q
+
 echo "== Java services tests =="
-mvn -s /home/z/my-project/tools/maven-settings.xml \
-    -Dmaven.repo.local=/home/z/my-project/tools/.m2 \
+mvn \
     -f "$ROOT/services/pom.xml" test
 
 if [ -d "$ROOT/frontend/node_modules" ]; then
