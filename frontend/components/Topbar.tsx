@@ -20,6 +20,8 @@ const NAV = [
   ["/status", "وضعیت سرویس‌ها"],
   ["/support", "پشتیبانی"],
   ["/billing", "اشتراک"],
+  ["/editor", "مدیریت وبلاگ"],
+  ["/blog", "وبلاگ"],
 ] as const;
 
 export default function Topbar() {
