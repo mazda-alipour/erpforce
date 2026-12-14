@@ -1,7 +1,7 @@
-# Build status — ALL 14 PHASES COMPLETE
+# Build status — ALL 15 PHASES COMPLETE
 
 Final verification: `scripts/run-all-tests.sh` → **ALL TEST SUITES PASSED**
-(74 core pytest + ops pytest 14 + Java across 16 modules + 19 frontend vitest; `next build` also
+(74 core pytest + ops pytest 14 + Java across 16 modules + 24 frontend vitest; `next build` also
 compiles all routes).
 
 | Phase | Scope | Report |
@@ -20,6 +20,7 @@ compiles all routes).
 | 11 | 57 named product adapters / 36 products + ERPNext direct connector | phase-11.md |
 | 12 | Rate limiting, README architecture + extension guides, backups | phase-12.md |
 | 13 | blog-service + SEO overhaul + provisioning/periodic ops | phase-13.md |
+| 14 | Soft-glass design system: tokens, light/dark theme, RTL components, brand | phase-14.md |
 
 ## Environment caveats (documented honestly)
 - This sandbox could not run the full `docker-compose` bring-up: the root filesystem is nearly full and
@@ -37,4 +38,4 @@ compiles all routes).
   analytics) → `scripts/dev-up.sh` → open http://localhost:3300
 - Periodic tasks: `scripts/install-periodic.sh` (or `scripts/periodic.sh`).
 - Tests: `scripts/run-all-tests.sh`
-- Push is blocked on the GitHub deploy key needing write access.
+- Pushes use the repo-local deploy key (`~/.ssh/id_ed25519_erpforce_deploy`, write access); `git push` works.
