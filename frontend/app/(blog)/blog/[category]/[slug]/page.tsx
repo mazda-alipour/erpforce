@@ -5,7 +5,7 @@ import CommentForm from "@/components/blog/CommentForm";
 import JsonLd from "@/components/blog/JsonLd";
 import NewsletterForm from "@/components/blog/NewsletterForm";
 import PostEngagement from "@/components/blog/PostEngagement";
-import { getComments, getPost, postPath, type Comment } from "@/lib/blog";
+import { decodeSegment, getComments, getPost, postPath, type Comment } from "@/lib/blog";
 import { formatJalali, toPersianDigits } from "@/lib/jalali";
 import { articleJsonLd, articleMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
@@ -13,7 +13,7 @@ import { articleJsonLd, articleMetadata, breadcrumbJsonLd } from "@/lib/seo";
 export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: { category: string; slug: string } }): Promise<Metadata> {
-  const post = await getPost(params.slug);
+  const post = await getPost(decodeSegment(params.slug));
   if (!post) return { title: "مطلب یافت نشد", robots: { index: false, follow: false } };
   return articleMetadata({
     title: post.seoTitle || post.title,
@@ -50,9 +50,9 @@ function CommentThread({ comments }: { comments: Comment[] }) {
 }
 
 export default async function PostPage({ params }: { params: { category: string; slug: string } }) {
-  const post = await getPost(params.slug);
+  const post = await getPost(decodeSegment(params.slug));
   if (!post) notFound();
-  const comments = post.allowComments ? await getComments(params.slug) : [];
+  const comments = post.allowComments ? await getComments(decodeSegment(params.slug)) : [];
   const path = postPath(post);
 
   return (

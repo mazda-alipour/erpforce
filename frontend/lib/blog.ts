@@ -87,6 +87,18 @@ export interface Page<T> {
   totalPages: number;
 }
 
+/**
+ * Next hands dynamic route segments back still percent-encoded, so a Persian
+ * slug arrives as "%D8%A7...". Decode before matching (a stray "%" is left as-is).
+ */
+export function decodeSegment(segment: string): string {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+}
+
 /** URL segment used for a post without a category, so links always resolve. */
 export const UNCATEGORIZED = "post";
 
@@ -99,7 +111,9 @@ async function getJson<T>(path: string, revalidate = 60): Promise<T | null> {
   try {
     const response = await fetch(`${API_BASE}${path}`, {
       headers: { Accept: "application/json" },
-      next: { revalidate },
+      // revalidate <= 0 means "always fresh": used by the taxonomy lookups so a
+      // category or tag created a moment ago is reachable immediately.
+      ...(revalidate > 0 ? { next: { revalidate } } : { cache: "no-store" as const }),
     });
     if (!response.ok) return null;
     return (await response.json()) as T;
@@ -140,6 +154,20 @@ export async function listCategories(): Promise<Category[]> {
 
 export async function listTags(): Promise<Tag[]> {
   return (await getJson<Tag[]>("/blog/public/tags", 300)) ?? [];
+}
+
+/**
+ * Fresh lookup for a single category/tag: the cached list can lag behind the
+ * editor by the nav's revalidate window, which would 404 a brand-new slug.
+ */
+export async function findCategory(slug: string): Promise<Category | null> {
+  const fresh = (await getJson<Category[]>("/blog/public/categories", 0)) ?? [];
+  return fresh.find((category) => category.slug === slug) ?? null;
+}
+
+export async function findTag(slug: string): Promise<Tag | null> {
+  const fresh = (await getJson<Tag[]>("/blog/public/tags", 0)) ?? [];
+  return fresh.find((tag) => tag.slug === slug) ?? null;
 }
 
 export async function getComments(slug: string): Promise<Comment[]> {

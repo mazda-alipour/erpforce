@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Pager from "@/components/blog/Pager";
 import PostGrid from "@/components/blog/PostGrid";
-import { listCategories, listPosts } from "@/lib/blog";
+import { decodeSegment, findCategory, listPosts } from "@/lib/blog";
 import { blogAbsolute } from "@/lib/seo";
 
 export const revalidate = 300;
 
 export async function generateMetadata({ params }: { params: { category: string } }): Promise<Metadata> {
-  const category = (await listCategories()).find((item) => item.slug === params.category);
+  const category = await findCategory(decodeSegment(params.category));
   return {
     title: category?.name ?? "دسته‌بندی",
     description: category?.description ?? undefined,
@@ -23,10 +23,10 @@ export default async function CategoryPage({
   params: { category: string };
   searchParams: { page?: string };
 }) {
-  const category = (await listCategories()).find((item) => item.slug === params.category);
+  const category = await findCategory(decodeSegment(params.category));
   if (!category) notFound();
   const page = Math.max(0, Number.parseInt(searchParams.page || "0", 10) || 0);
-  const result = await listPosts({ category: params.category, page, size: 12 });
+  const result = await listPosts({ category: decodeSegment(params.category), page, size: 12 });
 
   return (
     <>

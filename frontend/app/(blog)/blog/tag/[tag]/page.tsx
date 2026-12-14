@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Pager from "@/components/blog/Pager";
 import PostGrid from "@/components/blog/PostGrid";
-import { listPosts, listTags } from "@/lib/blog";
+import { decodeSegment, findTag, listPosts } from "@/lib/blog";
 import { blogAbsolute } from "@/lib/seo";
 
 export const revalidate = 300;
 
 export async function generateMetadata({ params }: { params: { tag: string } }): Promise<Metadata> {
-  const tag = (await listTags()).find((item) => item.slug === params.tag);
+  const tag = await findTag(decodeSegment(params.tag));
   return {
     title: tag ? `برچسب ${tag.name}` : "برچسب",
     alternates: { canonical: blogAbsolute(`/blog/tag/${params.tag}`) },
@@ -21,9 +21,9 @@ export default async function TagPage({
   params: { tag: string };
   searchParams: { page?: string };
 }) {
-  const tag = (await listTags()).find((item) => item.slug === params.tag);
+  const tag = await findTag(decodeSegment(params.tag));
   const page = Math.max(0, Number.parseInt(searchParams.page || "0", 10) || 0);
-  const result = await listPosts({ tag: params.tag, page, size: 12 });
+  const result = await listPosts({ tag: decodeSegment(params.tag), page, size: 12 });
 
   return (
     <>
