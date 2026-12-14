@@ -61,6 +61,10 @@ class GatewayProxy:
         from app.logging_setup import request_id_var
 
         headers = {"X-Request-Id": request_id_var.get() or ""}
+        # without this the services see a body with no Content-Type and reject it (415)
+        content_type = request.headers.get("Content-Type")
+        if content_type:
+            headers["Content-Type"] = content_type
         if auth is not None:
             headers["Authorization"] = request.headers.get("Authorization", "")
             if auth.tenant_id:

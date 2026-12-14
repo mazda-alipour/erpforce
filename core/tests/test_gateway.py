@@ -68,6 +68,8 @@ def test_gateway_forwards_query_and_body(client):
     assert response.status_code == 200
     request = calls[0]
     assert request.url.params["page"] == "0"
+    # Spring rejects a body without its media type, so the caller's Content-Type must survive
+    assert request.headers["Content-Type"].startswith("application/json")
     body = json_of(request)
     assert body == {"name": "shop"}
 
