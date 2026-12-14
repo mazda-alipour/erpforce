@@ -29,6 +29,7 @@ class Response:
 
 def request(method: str, url: str, *, json_body: object | None = None,
             headers: dict[str, str] | None = None, form: dict[str, str] | None = None,
+            raw: bytes | None = None, content_type: str | None = None,
             timeout: int = 20) -> Response:
     data: bytes | None = None
     merged = {"Accept": "application/json", **(headers or {})}
@@ -38,6 +39,9 @@ def request(method: str, url: str, *, json_body: object | None = None,
     elif form is not None:
         data = urllib.parse.urlencode(form).encode()
         merged.setdefault("Content-Type", "application/x-www-form-urlencoded")
+    elif raw is not None:
+        data = raw
+        merged["Content-Type"] = content_type or "application/octet-stream"
 
     req = urllib.request.Request(url, data=data, method=method, headers=merged)
     try:

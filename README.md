@@ -68,6 +68,7 @@ flowchart LR
 cp .env.example .env      # fill JWT_SECRET, MINIO keys, FARAZSMS_*, GOOGLE_*, ZARINPAL_*, RESEND_*, CF_*, AI_*
 scripts/setup.sh all      # DNS records, TLS, nginx, Elasticsearch, mail, analytics
 scripts/dev-up.sh         # docker compose up -d --build
+MOC_DATA=true scripts/mock-data.sh   # optional: demo content (see ops/README.md)
 ```
 
 Frontend dev: `cd frontend && npm install && npm run dev` (http://localhost:3300).

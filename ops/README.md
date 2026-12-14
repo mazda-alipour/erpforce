@@ -24,6 +24,27 @@ Two families of work, both driven by the same `.env` as docker compose:
 
 Moving to another domain: edit `ROOT_DOMAIN` + `*_HOST` + `*_URL` values, then `scripts/setup.sh`.
 
+## Mock data (`ops/mock/`)
+
+`scripts/mock-data.sh` fills a running stack with demo content — but only when `.env` says
+`MOC_DATA=true`. It mints its own admin JWT from `JWT_SECRET` (no SMS needed), downloads the
+catalog images from the public internet and re-hosts them on the stack's own CDN, then seeds:
+
+| Step | What it creates |
+| --- | --- |
+| `blog` | author profiles, categories, tags, 12 published posts with CDN covers, approved comments, newsletter subscribers, view/like counters |
+| `erp` | warehouses/products/stock, fiscal year + chart of accounts + bank accounts, journal entry, payments, cheques, customers/suppliers, quotations, sales/purchase invoices, CRM contacts/leads/opportunities, employees/attendance/leaves/payslips, office letters/referrals/workflow, support tickets, billing subscription, SMS/email notification records |
+| `search` | mirrors published posts into Elasticsearch (runs `ops.periodic.search_sync`) |
+
+```bash
+MOC_DATA=true scripts/mock-data.sh --dry-run   # show every call it would make
+MOC_DATA=true scripts/mock-data.sh             # seed everything
+MOC_DATA=true scripts/mock-data.sh blog        # one step only
+```
+
+All content lives in `ops/mock/catalog.py`; the steps in `seed_blog.py` / `seed_erp.py` only
+send what it describes. Failed calls are reported per call and never abort the rest.
+
 ## Periodic tasks (`ops/periodic/`)
 
 | Task | Schedule | What it does |
@@ -45,6 +66,8 @@ ops/lib/       env.py (.env reader/writer) · http.py (stdlib HTTP + TLS probe)
                cloudflare.py (DNS/settings/certs/tunnel) · domain.py (host→upstream map)
                render.py ({{PLACEHOLDER}} templating)
 ops/setup/     __main__.py — the steps above
+ops/mock/      catalog.py (all demo content) + __main__.py, client.py, images.py,
+               seed_blog.py, seed_erp.py — `scripts/mock-data.sh`
 ops/periodic/  common.py (log + single-instance lock) + one file per task
-ops/tests/     pytest suite (env, drift, render, dispatch) — part of run-all-tests.sh
+ops/tests/     pytest suite (env, drift, render, dispatch, mock) — part of run-all-tests.sh
 ```
