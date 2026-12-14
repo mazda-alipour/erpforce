@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/v1/blog/comments")
+@RequestMapping("/api/v1/comments")
 public class BlogCommentAdminController {
 
     private final CommentService comments;

@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/v1/blog/public")
+@RequestMapping("/api/v1/public")
 public class BlogPublicController {
 
     private final PostService posts;

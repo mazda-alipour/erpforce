@@ -18,9 +18,9 @@ def run(env: EnvFile, dry_run: bool = False) -> int:
     if not token:
         return fail("publish_scheduled", "INTERNAL_SERVICE_TOKEN is empty")
     if dry_run:
-        return ok("publish_scheduled", f"would POST {base}/api/v1/blog/internal/publish-due")
+        return ok("publish_scheduled", f"would POST {base}/api/v1/internal/publish-due")
     try:
-        body = http.request("POST", f"{base}/api/v1/blog/internal/publish-due", json_body={},
+        body = http.request("POST", f"{base}/api/v1/internal/publish-due", json_body={},
                             headers={"X-Internal-Token": token}).body
     except http.HttpError as exc:
         return fail("publish_scheduled", f"blog-service unavailable ({exc.status})")

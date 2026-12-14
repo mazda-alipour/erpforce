@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/v1/blog/newsletter")
+@RequestMapping("/api/v1/newsletter")
 public class BlogNewsletterController {
 
     private final NewsletterService newsletter;
