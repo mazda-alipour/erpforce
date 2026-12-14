@@ -1,9 +1,12 @@
 target/
 node_modules/
 .next/
+tsconfig.tsbuildinfo
 __pycache__/
 *.pyc
 .env
+.env.local
+.env*.local
 *.log
 .DS_Store
 
