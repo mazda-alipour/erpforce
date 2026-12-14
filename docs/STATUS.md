@@ -1,8 +1,8 @@
-# Build status — ALL 13 PHASES COMPLETE
+# Build status — ALL 14 PHASES COMPLETE
 
 Final verification: `scripts/run-all-tests.sh` → **ALL TEST SUITES PASSED**
-(71 core pytest + 207 Java across 15 modules + 15 frontend vitest = 293 tests, 0 failures;
-`next build` also compiles all 15 routes).
+(74 core pytest + ops pytest 14 + Java across 16 modules + 19 frontend vitest; `next build` also
+compiles all routes).
 
 | Phase | Scope | Report |
 | --- | --- | --- |
@@ -19,17 +19,22 @@ Final verification: `scripts/run-all-tests.sh` → **ALL TEST SUITES PASSED**
 | 10 | Next.js frontend: 15 RTL pages, wizard, agents panel, chat | phase-10.md |
 | 11 | 57 named product adapters / 36 products + ERPNext direct connector | phase-11.md |
 | 12 | Rate limiting, README architecture + extension guides, backups | phase-12.md |
+| 13 | blog-service + SEO overhaul + provisioning/periodic ops | phase-13.md |
 
 ## Environment caveats (documented honestly)
-- This sandbox has no Docker daemon: `docker-compose.yml` is authored but was not executed here; every
-  service was verified standalone via unit/web-layer tests (H2, mocks, in-memory stores). Run
-  `scripts/dev-up.sh` on any Docker machine for the live bring-up.
+- This sandbox could not run the full `docker-compose` bring-up: the root filesystem is nearly full and
+  the configured registry mirror cannot serve `minio/minio`, `grafana/promtail`, `grafana/grafana`.
+  `docker compose config -q` is valid; run `scripts/dev-up.sh` on a real Docker machine.
 - `AI_BASE_URL` / `AI_API_KEY` are left empty (owner-provided); agents fail with a clear error until set.
 - farazsms endpoint paths follow the vendor's published scheme and should be confirmed against the
   owner's account docs (isolated in `common-security/.../FarazSmsClient.java`).
 - Agent/automation stores are in-memory (swap point: `core/app/agents/store.py`); rate limiter is
   per-process (Redis upgrade point: `core/app/ratelimit.py`).
+- Elasticsearch/Kibana (search) and Umami (analytics) are wired but were not exercised live here.
 
 ## How to continue
-- Live stack: `cp .env.example .env` (fill secrets) → `scripts/dev-up.sh` → open http://localhost:3000
+- Live stack: `cp .env.example .env` (fill secrets) → `scripts/setup.sh all` (DNS/TLS/nginx/search/mail/
+  analytics) → `scripts/dev-up.sh` → open http://localhost:3300
+- Periodic tasks: `scripts/install-periodic.sh` (or `scripts/periodic.sh`).
 - Tests: `scripts/run-all-tests.sh`
+- Push is blocked on the GitHub deploy key needing write access.

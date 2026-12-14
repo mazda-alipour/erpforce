@@ -23,6 +23,8 @@ flowchart LR
     CORE --> BIL[billing-service]
     CORE --> REP[reporting-service]
     CORE --> SUP[support-service]
+    CORE --> BLOG[blog-service]
+    BLOG --> ES[(Elasticsearch search)]
     TRD --> ACC
     TRD --> INV
     INT --> TRD
@@ -37,30 +39,44 @@ flowchart LR
     AUTH --> RD[(Redis OTP/rate limit)]
     FILE --> MIO[(MinIO CDN + private docs)]
     NGINX[nginx] --> MIO
+    NGINX --> BLOG
+    NGINX --> FE
     LOKI[Loki + Promtail] --> GRAF[Grafana]
+    UMA[Umami analytics] -.cookieless.-> NGINX
 ```
 
 - **core** (Python/FastAPI): gateway `/api/v1/gateway/{service}/...`, service registry + status,
   agent runtime (tool allowlists, permission checks, dry-run, human approval for critical actions,
   step/cost/rate limits, kill switch, full audit), automation engine (event/manual/webhook triggers,
   conditions, pluggable actions), 6 auto-discovered periodic jobs, agentic support chat.
-- **13 business services** (Java 21 / Spring Boot, Maven reactor in `services/`): database-per-service,
+- **14 business services** (Java 21 / Spring Boot, Maven reactor in `services/`): database-per-service,
   REST + `/api/v1`, shared `common-security` (JWT verify, RBAC route rules, correlation id, error shape).
+  The 14th, **blog-service**, backs a single platform-wide blog: WYSIWYG editor, Persian slugs
+  (`/blog/{category}/{post}`), categories/tags/authors, moderated comments, double opt-in newsletter,
+  revisions, scheduled publishing and an AI writing assistant; publishable read routes go public via
+  `PUBLIC_READ_ROUTES=blog:public`. Search uses Elasticsearch, analytics uses self-hosted Umami.
 - **Observability**: JSON logs (service/level/tenant/requestId) → Loki → provisioned Grafana dashboard.
-- **frontend** (Next.js/TypeScript): 15 RTL pages (landing, login, dashboard, 6 module screens, import
-  wizard, agents, automations, status, support chat, billing), talks only to core.
+- **frontend** (Next.js/TypeScript): RTL ERP pages (landing, login, dashboard, module screens, import
+  wizard, agents, automations, status, support chat, billing) plus a public blog and an editorial admin
+  (`/editor`). SEO: canonical/OG metadata, JSON-LD, `robots.txt`, dynamic `sitemap.xml`, `rss.xml`.
+- **ops** (`ops/` + `scripts/`): one-time provisioning (DNS/TLS/nginx/search/mail/analytics) and periodic
+  tasks (DNS sync, TLS watch, search sync, scheduled publishing, sitemap ping, backup watch).
 
 ## Run
 
 ```bash
-cp .env.example .env      # fill JWT_SECRET, MINIO keys, FARAZSMS_*, GOOGLE_*, ZARINPAL_*, AI_*
+cp .env.example .env      # fill JWT_SECRET, MINIO keys, FARAZSMS_*, GOOGLE_*, ZARINPAL_*, RESEND_*, CF_*, AI_*
+scripts/setup.sh all      # DNS records, TLS, nginx, Elasticsearch, mail, analytics
 scripts/dev-up.sh         # docker compose up -d --build
 ```
 
-Frontend dev: `cd frontend && npm install && npm run dev` (http://localhost:3000).
+Frontend dev: `cd frontend && npm install && npm run dev` (http://localhost:3300).
 Core alone: `cd core && uvicorn app.main:app --port 8080`.
 A service alone: `mvn -f services/pom.xml -pl auth-service -am spring-boot:run` (H2 default; set
 `SPRING_DATASOURCE_URL` for PostgreSQL, `REDIS_URL`, `MINIO_ENDPOINT` as needed).
+
+Periodic tasks (DNS sync, TLS watch, search sync, scheduled publishing, sitemap ping, backup watch):
+`scripts/install-periodic.sh`.
 
 All tests (Java + Python + frontend): `scripts/run-all-tests.sh`.
 
@@ -76,11 +92,13 @@ All tests (Java + Python + frontend): `scripts/run-all-tests.sh`.
 | Status | `GET /api/v1/system/status` |
 | Support chat | `POST /api/v1/support/chat` |
 | Billing | `/api/v1/gateway/billing/subscribe`, `/gateway/billing/pay` (Zarinpal) |
+| Blog (public, no token) | `GET /api/v1/blog/public/posts|posts/{slug}|search|categories|tags|authors/{id}`, `POST .../comments`, `.../newsletter/subscribe` |
+| Blog (editorial) | `/api/v1/blog/posts`, `/review/*`, `/comments/queue`, `/authors`, `/categories`, `/tags`, `/newsletter`, `/stats` |
 
 ## Extension guides
 
 ### Add a service
-1. Generate the scaffold: `python3 scripts/gen_service_scaffold.py '[{"artifact":"x-service","package":"x","app_class":"XServiceApplication","security_class":"XSecurityConfig","description":"...","db":"xdb","port":"8114","permission":"x.read"}]'`
+1. Generate the scaffold: `python3 scripts/gen_service_scaffold.py '[{"artifact":"x-service","package":"x","app_class":"XServiceApplication","security_class":"XSecurityConfig","description":"...","db":"xdb","port":"8115","permission":"x.read"}]'`
 2. Add entities/repositories/services/controllers; append `x_db` to `deploy/postgres/init.sql`; add the
    module to `services/pom.xml`, a Dockerfile `COPY` line, a compose block, and a core route in
    `core/app/main.py#build_registry`. JWT, RBAC, error shape and logging are inherited.
@@ -102,6 +120,7 @@ using `@register_action`; it is instantly usable in automation rules.
 
 ## Docs
 
-- `docs/phase-reports/phase-00.md … phase-12.md` — per-phase build log with real test results
+- `docs/phase-reports/phase-00.md … phase-13.md` — per-phase build log with real test results
 - `docs/adapters.md` — supported software matrix (file-based vs direct)
 - `docs/BACKUPS.md` — backup/restore notes
+- `ops/README.md` — provisioning and periodic task reference
