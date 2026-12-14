@@ -12,3 +12,6 @@ __pycache__/
 
 # agent tooling
 .opencode/
+
+# local design QA harness (framework-free preview, not part of the product)
+frontend/public/design-preview.html

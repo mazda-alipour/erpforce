@@ -6,8 +6,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Topbar />
-      <main className="container">{children}</main>
-      <footer className="site">سامانه یکپارچه مدیریت کسب‌وکار ایرانی</footer>
+      <main className="container sg-main">{children}</main>
+      <footer className="site">سامانه یکپارچه مدیریت کسب‌وکار ایرانی — ERPForce</footer>
     </>
   );
 }
